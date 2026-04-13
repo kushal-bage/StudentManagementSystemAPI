@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using StudentManagementSystemAPI.Data;
+using StudentManagementSystemAPI.DTOs;
 using StudentManagementSystemAPI.Models;
 using StudentManagementSystemAPI.Repositories.Interfaces;
 
@@ -83,6 +84,22 @@ namespace StudentManagementSystemAPI.Repositories.Implementations
             }
 
             return await query.ToListAsync();
+        }
+
+        public async Task<Student> UpdateStudent(int id, StudentDTO dto)
+        {
+            var student = await _context.Students.FindAsync(id);
+
+            if (student == null)
+                return null;
+
+            student.Name = dto.Name;
+            student.Age = dto.Age;
+            student.Course = dto.Course;
+
+            await _context.SaveChangesAsync();
+
+            return student;
         }
     }
 }

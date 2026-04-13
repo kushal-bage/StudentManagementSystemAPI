@@ -1,4 +1,5 @@
-﻿using StudentManagementSystemAPI.Models;
+﻿using StudentManagementSystemAPI.DTOs;
+using StudentManagementSystemAPI.Models;
 
 namespace StudentManagementSystemAPI.Repositories.Interfaces
 {
@@ -19,5 +20,7 @@ namespace StudentManagementSystemAPI.Repositories.Interfaces
         Task<List<Student>> SearchStudents(string name);
 
         Task<List<Student>> GetStudentsSorted(string sortBy);
+
+        Task<Student> UpdateStudent(int id, StudentDTO dto);
     }
 }

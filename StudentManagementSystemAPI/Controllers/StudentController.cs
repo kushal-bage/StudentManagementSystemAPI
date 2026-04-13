@@ -134,6 +134,29 @@ namespace StudentManagementSystemAPI.Controllers
 
         }
 
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteStudent(int id)
+        {
+            var result = await _repo.DeleteStudent(id);
 
+            return Ok(new
+            {
+                success = true,
+                message = "Student deleted successfully"
+            });
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateStudent(int id, StudentDTO dto)
+        {
+            var result = await _repo.UpdateStudent(id, dto);
+
+            return Ok(new
+            {
+                success = true,
+                message = "Student updated successfully",
+                data = result
+            });
+        }
     }
 }
